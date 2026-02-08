@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قمر زيد</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .screen {
+            display: none;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .message {
+            font-size: 2em;
+            margin-bottom: 30px;
+            max-width: 80%;
+        }
+
+        button {
+            border-radius: 20px;
+            border: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 15px 30px;
+            font-size: 20px;
+            margin: 10px;
+        }
+
+        .yes-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .no-btn {
+            background-color: #ff4b4b;
+            color: white;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            margin: 10px;
+            width: 200px;
+        }
+
+        .equation {
+            font-size: 1.5em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="intro" class="screen active">
+        <div class="message">ها قمر صباح الخير هسة تكولين ليش مادزيت رسالة طبيعية ليش الا تدوخني بموقع ؟ فا احب اكلج معليج ودوسي يلا شوفي شكو</div>
+        <button onclick="nextScreen('question1')">دوسي سنشاين</button>
+    </div>
+
+    <div id="question1" class="screen">
+        <div class="message">باعي راح انطيج مسألة رياضيات لازم تحليها</div>
+        <button class="yes-btn" onclick="nextScreen('math')">اي يلا</button>
+        <button class="no-btn" onclick="nextScreen('sure')">لا ماريد</button>
+    </div>
+
+    <div id="sure" class="screen">
+        <div class="message">متأكدة ؟</div>
+        <button class="yes-btn" onclick="nextScreen('enough')">اي متأكدة ماريد</button>
+        <button class="no-btn" onclick="nextScreen('math')">لا يلا جيبها</button>
+    </div>
+
+    <div id="enough" class="screen">
+        <div class="message">هو شنو قمر كافي يلا ورانا حياة ترة قبلي عاد</div>
+        <button class="yes-btn" onclick="nextScreen('nochoice')">اهووو شنو جلبت داكلك ماريد</button>
+        <button class="no-btn" onclick="nextScreen('math')">لا يلا انقهرت عليك</button>
+    </div>
+
+    <div id="nochoice" class="screen">
+        <div class="message">يلا كافي بعد ماكو خيارات شنو جاهل انتي دوسي وخلص</div>
+        <button onclick="nextScreen('math')">دوسي يلا</button>
+    </div>
+
+    <div id="math" class="screen">
+        <div class="message">حلي هاي المعادلة</div>
+        <div class="equation">78 + 92 / 95 - 144 * 189 + 7660 - 0.983 / 122 * 157</div>
+        <input type="text" id="answer" placeholder="الإجابة">
+        <button onclick="checkAnswer()">تحقق</button>
+        <div id="error" style="color: red; margin-top: 10px;"></div>
+    </div>
+
+    <div id="final" class="screen">
+        <div class="message">مبروك قمر ضيعتي وقتج وحتى السؤال ماعرف شنو اجابته والله</div>
+    </div>
+
+    <script>
+        let attempts = 0;
+        const maxAttempts = 4;
+        let userAnswers = [];
+
+        function nextScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            if (screenId === 'final') {
+                displayAnswers();
+            }
+        }
+
+        function checkAnswer() {
+            const answer = document.getElementById('answer').value;
+            if (answer.trim() !== '') {
+                attempts++;
+                userAnswers.push(answer);
+                console.log('User answer:', answer); // Log the answer as requested
+                if (attempts >= maxAttempts) {
+                    document.getElementById('error').textContent = 'ههههه خلصت محاولاتج دوسي خل انطيج الجواب';
+                    const mathDiv = document.getElementById('math');
+                    mathDiv.innerHTML += '<button onclick="nextScreen(\'final\')">دوسي</button>';
+                } else {
+                    document.getElementById('error').textContent = 'خطأ! جرب مرة ثانية.';
+                }
+                document.getElementById('answer').value = '';
+            }
+        }
+
+
+    </script>
+</body>
+</html>
